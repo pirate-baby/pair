@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { RemoteTtsProvider, RemoteTtsPublic, RemoteTtsSaved, RemoteTtsUpdate } from "../../shared/protocol";
 
 export async function saveRemoteSettings(update: RemoteTtsUpdate): Promise<RemoteTtsSaved> {
-  const res = await fetch("/api/tts/remote/settings", {
+  const res = await fetch("api/tts/remote/settings", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(update),

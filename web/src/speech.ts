@@ -118,7 +118,7 @@ export class Speaker {
     const key = `${this.engine}|${voice}|${this.rate}|${text}`;
     let p = this.clips.get(key);
     if (!p) {
-      p = fetch(remote ? "/api/tts/remote" : "/api/tts/kokoro", {
+      p = fetch(remote ? "api/tts/remote" : "api/tts/kokoro", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ text, voice, speed: this.rate }),
