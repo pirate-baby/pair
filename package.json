@@ -37,6 +37,7 @@
     "build": "npm run build:web && npm run build:server",
     "build:web": "vite build",
     "build:server": "tsc -p tsconfig.server.json",
+    "test": "npm run build:server && node --test 'server/test/*.test.ts'",
     "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
     "dev:web": "vite",
     "play": "node dist/server/server/src/index.js play",
@@ -45,6 +46,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "cross-spawn": "^7.1.0",
     "jsonc-parser": "^3.3.1",
     "tree-sitter-wasms": "^0.1.13",
     "web-tree-sitter": "^0.20.8",
@@ -61,7 +63,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.7"
   },
   "overrides": {
     "dompurify": "^3.4.17"

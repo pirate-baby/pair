@@ -58,8 +58,11 @@ function hostedConfig(): HostedConfig | null {
   };
 }
 
+const DEEPINFRA_URL = "https://api.deepinfra.com/v1/openai";
+
 function speechConfig(): SpeechConfig | null {
-  const url = flag("tts-url") ?? env("PAIR_TTS_URL");
+  // Hosted with only a key: the key is for DeepInfra, which hosts Kokoro.
+  const url = flag("tts-url") ?? env("PAIR_TTS_URL") ?? (hosted && env("PAIR_TTS_API_KEY") ? DEEPINFRA_URL : undefined);
   if (!url) return null;
   return { url: url.replace(/\/+$/, ""), apiKey: env("PAIR_TTS_API_KEY"), model: env("PAIR_TTS_MODEL") ?? "hexgrad/Kokoro-82M" };
 }
